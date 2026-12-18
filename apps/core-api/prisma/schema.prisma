@@ -1,0 +1,132 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model DemoState {
+  id String @id
+}
+
+model User {
+  id           String @id @default(uuid())
+  email        String @unique
+  name         String
+  passwordHash String
+  skills       String[]
+  ambition     Int @default(8)
+  availability Json
+  memberships  Membership[]
+  ownedTeams   Team[]
+  applications Application[]
+  notices      Notice[]
+  emailVerified Boolean @default(false)
+  sessionVersion Int @default(0)
+  tokens       AuthToken[]
+  messages     TeamMessage[]
+  assignedGoals TeamGoal[]
+}
+
+model Team {
+  id             String @id @default(uuid())
+  name           String
+  description    String
+  requiredSkills String[]
+  capacity       Int
+  ownerId        String
+  owner          User @relation(fields: [ownerId], references: [id])
+  members        Membership[]
+  applications   Application[]
+  createdAt      DateTime @default(now())
+  projectStatus  String @default("NOT_STARTED")
+  messages       TeamMessage[]
+  goals          TeamGoal[]
+  @@index([ownerId])
+}
+
+model TeamMessage {
+  id String @id @default(uuid())
+  teamId String
+  authorId String
+  body String
+  createdAt DateTime @default(now())
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  @@index([teamId, createdAt, id])
+}
+
+model TeamGoal {
+  id String @id @default(uuid())
+  teamId String
+  title String
+  completed Boolean @default(false)
+  completionNotes String?
+  completedByName String?
+  completedAt DateTime?
+  assigneeId String?
+  createdAt DateTime @default(now())
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  assignee User? @relation(fields: [assigneeId], references: [id], onDelete: SetNull)
+  @@index([teamId, createdAt])
+  @@index([assigneeId])
+}
+
+model Membership {
+  userId String @unique
+  teamId String
+  user   User @relation(fields: [userId], references: [id])
+  team   Team @relation(fields: [teamId], references: [id])
+  @@id([userId, teamId])
+  @@index([teamId])
+}
+
+model Application {
+  id        String @id @default(uuid())
+  teamId    String
+  userId    String
+  kind      String @default("APPLICATION")
+  status    String @default("PENDING")
+  team      Team @relation(fields: [teamId], references: [id])
+  user      User @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  @@unique([teamId, userId])
+  @@index([teamId, status])
+  @@index([userId, status])
+}
+
+model Notice {
+  id        String @id @default(uuid())
+  userId    String
+  user      User @relation(fields: [userId], references: [id])
+  message   String
+  createdAt DateTime @default(now())
+  readAt    DateTime?
+  @@index([userId, createdAt])
+}
+
+model AuthToken {
+  id        String @id
+  userId    String
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      String
+  expiresAt DateTime
+  consumedAt DateTime?
+  attempts Int @default(0)
+  @@index([userId, kind])
+}
+
+model MailJob {
+  id          String @id @default(uuid())
+  recipient   String
+  subject     String
+  text        String
+  attempts    Int @default(0)
+  createdAt   DateTime @default(now())
+  nextAttemptAt DateTime @default(now())
+  sentAt      DateTime?
+  lastError   String?
+  @@index([sentAt, nextAttemptAt])
+}
