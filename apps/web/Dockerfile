@@ -4,12 +4,12 @@ RUN corepack enable && corepack prepare pnpm@9.0.0 --activate
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY apps/web/package.json apps/web/package.json
 COPY packages/ packages/
-RUN pnpm install --frozen-lockfile --filter rostersync-web-demo...
+RUN pnpm install --frozen-lockfile --filter @teamforge/web...
 COPY apps/web/ apps/web/
 ARG NEXT_PUBLIC_API_URL=http://localhost:8000
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN pnpm --filter rostersync-web-demo build
+RUN pnpm --filter @teamforge/web build
 FROM node:22-alpine
 WORKDIR /app
 ENV NODE_ENV=production

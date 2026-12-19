@@ -1,5 +1,5 @@
 {
-  "name": "rostersync-web-demo",
+  "name": "@teamforge/web",
   "private": true,
   "version": "1.0.0",
   "scripts": {
@@ -12,12 +12,14 @@
     "next": "^15.5.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "socket.io-client": "4.8.1"
+    "socket.io-client": "4.8.4",
+    "@teamforge/shared-types": "workspace:*"
   },
   "devDependencies": {
     "typescript": "5.8.3",
     "@types/node": "22.15.21",
     "@types/react": "^19.1.0",
-    "@types/react-dom": "^19.1.0"
+    "@types/react-dom": "^19.1.0",
+    "@teamforge/tsconfig": "workspace:*"
   }
 }

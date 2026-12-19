@@ -1,0 +1,7 @@
+"use client";
+import { useState } from "react";
+export default function DeleteAccount({ api, perform, busy, deleted }: { api: (path: string, method?: string, body?: unknown) => Promise<any>; perform: (fn: () => Promise<void>) => Promise<void>; busy: boolean; deleted: () => void }) {
+  const [confirm, setConfirm] = useState(false);
+  const [password, setPassword] = useState("");
+  return <section className="panel"><h2>Delete account</h2><p>Your profile, applications and messages will be permanently removed. Leadership passes to another member. If you are alone, your team is deleted too.</p>{!confirm ? <button className="button danger" onClick={() => setConfirm(true)}>Delete account</button> : <form role="alertdialog" aria-label="Delete your account?" onSubmit={event => { event.preventDefault(); void perform(async () => { await api("/me", "DELETE", { password }); deleted(); }); }}><h3>Delete your account?</h3><label>Confirm your password<input type="password" autoComplete="current-password" required maxLength={128} value={password} onChange={event => setPassword(event.target.value)}/></label><div className="form-actions"><button type="button" className="button secondary" disabled={busy} onClick={() => { setConfirm(false); setPassword(""); }}>Cancel</button><button className="button danger" disabled={busy || !password}>Permanently delete account</button></div></form>}</section>;
+}
