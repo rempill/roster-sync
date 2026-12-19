@@ -1,0 +1,136 @@
+.my-team-workspace{--team-columns:minmax(0,1fr) 320px;--team-gap:24px;display:grid;grid-template-columns:var(--team-columns);gap:var(--team-gap);align-items:stretch}
+.my-team-workspace .panel{margin-bottom:0}
+.team-overview,.candidate-panel{grid-column:1/-1}
+.team-overview{padding:32px}
+.team-overview-main{display:flex;gap:22px;align-items:flex-start}
+.team-overview-main>.project-icon{width:72px;height:72px;flex-shrink:0;font-size:23px;font-weight:700}
+.team-overview-main>div:last-child{flex:1;min-width:0}
+.team-overview-main h2{font-size:34px;overflow-wrap:anywhere}
+.team-overview-main p{margin:12px 0 18px;font-size:16px}
+.team-overview-main .eyebrow{display:block}
+.team-overview-main .tags{margin-bottom:0}
+.team-overview-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;border-top:1px solid var(--line);margin-top:27px;padding-top:24px}
+.team-overview-stats>div{display:flex;flex-direction:column;gap:9px}
+.team-overview-stats>div+div{padding-left:22px;border-left:1px solid var(--line)}
+.team-overview-stats strong{font-size:30px}
+.team-overview-stats small{font-size:17px;font-weight:400;color:var(--muted)}
+.team-overview-stats span{font-size:14px;color:#596f60}
+.capacity-track{height:5px;background:#edf1e9;border-radius:6px;max-width:210px;overflow:hidden}
+.capacity-track i{height:100%;display:block;background:#78a786}
+.team-roster{min-height:320px}
+.team-roster>h2{font-size:24px}
+.team-member{padding:22px 0;align-items:flex-start}
+.team-member>.avatar{width:43px;height:43px;font-size:14px}
+.team-member>div{min-width:0}
+.team-member strong{font-size:16px}
+.team-member small{font-size:13px;overflow-wrap:anywhere}
+.team-member .tags{margin:13px 0 0}
+.open-seat{background:#f8faf5;border:1px dashed #d9e3d6;border-radius:8px;padding:20px;margin-top:24px;color:#4f6c55;font-size:14px}
+.team-tools{display:flex;flex-direction:column;gap:24px;min-width:0;align-self:stretch}
+.team-tools>.panel{flex:1}
+.team-tools .button+.button{margin-top:10px}
+.team-tools .panel{padding:24px}
+.team-tools h2{font-size:20px}
+.team-invite-form{margin:24px 0 16px;padding-top:20px;border-top:1px solid var(--line)}
+.team-invite-form input{width:100%;min-width:0;font-size:14px}
+.team-invite-form .muted{margin:12px 0;font-size:13px}
+.team-manage{border-color:#eadfd6}
+.danger{background:#fff8f4;border-color:#ead4c7;color:#9e4e36}
+.danger-solid{background:#a54d35;color:white}
+.team-confirm,.approval-confirm{padding:20px;border:1px solid #e8cdbf;border-radius:8px;margin-top:20px;background:#fffaf7}
+.team-confirm h3,.approval-confirm h3{font-size:19px}
+.team-confirm p,.approval-confirm p{font-size:14px;margin:12px 0}
+.team-confirm-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.team-confirm-actions .button{flex:1;margin:0!important}
+.candidate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.candidate-card{border:1px solid var(--line);border-radius:8px;padding:20px;min-width:0}
+.candidate-card h3{font-size:18px;overflow-wrap:anywhere}
+.candidate-card .section-heading{align-items:flex-start;gap:10px}
+.candidate-card p,.candidate-card details{font-size:14px}
+.candidate-card .button{margin-top:16px}
+.candidate-card ul,.match-explanation ul{padding-left:20px;line-height:1.75}
+.match-explanation{border-top:1px solid var(--line);margin-top:15px;padding-top:13px;font-size:14px;color:#53685b}
+.match-explanation summary,.candidate-card summary{cursor:pointer;color:#285d42;font-weight:600;line-height:1.5}
+.match-explanation p{font-size:13px;margin:8px 0}
+.pagination{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:25px;flex-wrap:wrap}
+.recommendation-tools{display:grid;grid-template-columns:max-content minmax(190px,240px) minmax(0,1fr);align-items:end;gap:18px;background:white;border:1px solid var(--line);border-radius:9px;padding:20px;margin-bottom:25px}
+.recommendation-tools>button,.recommendation-tools select{height:44px;min-height:44px}
+.recommendation-tools label{margin:0;min-width:175px}
+.recommendation-tools p{font-size:14px;min-width:0;min-height:44px;display:flex;align-items:center}
+.account-email{border:1px solid var(--line);border-radius:9px;padding:20px;margin-bottom:25px;background:#fafcf9}
+.account-email-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.account-email-heading h3{font-size:18px}
+.account-email label{margin-bottom:9px}
+.account-email input{width:100%;background:#fff;color:var(--ink);cursor:text}
+.account-email p{font-size:13px;margin:0;line-height:1.7}
+.account-email .button{margin-top:16px}
+.verification-badge{display:inline-flex;align-items:center;border:1px solid #c8dfce;background:#e8f4eb;color:#24563a;border-radius:20px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.verification-badge.unverified{border-color:#e8d4a9;background:#fff7e7;color:#805a17}
+.verification-badge.unknown{border-color:#dce1dc;background:#f1f3f0;color:#58665d}
+.schedule-toolbar{flex-wrap:wrap}
+.schedule-grid{min-width:0}
+.search{flex-direction:row;margin-bottom:0}
+.search input{min-width:0}
+.auth-help{border:1px solid var(--line);border-radius:8px;padding:20px;margin-top:20px}
+.auth-help h3{font-size:20px;margin-bottom:18px}
+.auth-message{padding:14px;background:#e8f2eb;color:#285d42;border-radius:7px;line-height:1.6}
+.notice-row.unread{background:#f3f8f0;border-radius:5px;padding-left:12px;padding-right:12px}
+body{font-size:16px}
+.button,.nav-item,label,.text-button{font-size:14px}
+.team-card .description{font-size:14px;min-height:85px}
+.card-detail,.members small,.compare-link,.score-breakdown,.match,.tags span{font-size:12px}
+.pill{font-size:12px;letter-spacing:.5px}
+.request-row strong,.request-row small,.notice-row p{font-size:14px}
+.heading-row p,.section-heading p,.panel>p{font-size:14px}
+.eyebrow,.workspace-label{font-size:12px;letter-spacing:1px}
+.stats strong small{font-size:14px}
+.stats p{font-size:12px}
+.auth-box label,.auth-box>p{font-size:14px}
+.auth-box .demo-note{font-size:13px}
+.discovery-banner .pill{font-size:12px}
+.search input{font-size:14px}
+.search{min-width:250px}
+.search input{width:210px}
+@media(max-width:1150px){.my-team-workspace{--team-columns:minmax(0,1fr) 280px;--team-gap:18px}.candidate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.team-overview-stats{gap:15px}.team-overview-stats>div+div{padding-left:15px}.team-member{flex-wrap:wrap}}
+@media(max-width:850px){.my-team-workspace{--team-columns:minmax(0,1fr)}.team-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.team-roster{min-height:0}.stats strong small{font-size:12px}.nav-item{font-size:0}.candidate-panel .section-heading{flex-wrap:wrap}}
+@media(max-width:570px){.team-tools,.candidate-grid{grid-template-columns:1fr}.team-overview{padding:22px 17px}.team-overview-main{gap:12px}.team-overview-main>.project-icon{height:42px;width:42px;font-size:14px}.team-overview-main h2{font-size:27px}.team-overview-main p{font-size:14px}.team-overview-main .eyebrow{font-size:12px}.team-overview-stats{gap:9px}.team-overview-stats>div+div{padding-left:9px}.team-overview-stats strong{font-size:24px}.team-overview-stats small{font-size:13px}.team-overview-stats span{font-size:12px}.nav-item{font-size:11px}.eyebrow{font-size:12px}.team-member strong{font-size:14px}.request-row>div{min-width:130px}.search{min-width:0;width:100%}.search input{width:100%}.recommendation-tools{padding:16px;align-items:stretch}.recommendation-tools>button,.recommendation-tools label{width:100%}.score-breakdown{font-size:12px;flex-wrap:wrap}.schedule-grid{gap:3px}.team-card .description{min-height:0}.discovery-banner .pill{font-size:11px;white-space:normal}.stats strong small{font-size:12px}.stats>div{padding:14px 9px}.section-heading h2{font-size:18px}.team-member>.pill{font-size:12px}}
+
+@media(max-width:850px){.recommendation-tools{grid-template-columns:max-content minmax(0,1fr)}.recommendation-tools>p{grid-column:1/-1;min-height:0}}
+@media(max-width:570px){.recommendation-tools{grid-template-columns:minmax(0,1fr)}.recommendation-tools label{min-width:0}.recommendation-tools>p{grid-column:auto}.account-email{padding:16px}}
+
+.skill-explanation{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.skill-explanation strong{font-size:14px;color:#294a36}.skill-explanation p{font-size:14px;margin:6px 0}.skill-explanation small{font-size:12px;line-height:1.6;color:#67776b;display:block}
+
+.project-workspace{grid-column:1/-1;display:grid;grid-template-columns:var(--team-columns);gap:var(--team-gap);min-width:0}
+.project-status{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+.project-status h2,.project-status p{margin:0}
+.project-status label{min-width:190px}
+.project-goals,.team-chat{min-width:0}
+.goal-list{display:grid;gap:12px;margin:18px 0}
+.goal-item{border:1px solid #e3e7e1;border-radius:12px;padding:14px;min-width:0}
+.goal-summary{display:flex;gap:12px;align-items:flex-start}
+.goal-summary input,.goal-completion input{width:18px;height:18px;flex-shrink:0;accent-color:#537a42}
+.goal-summary strong{overflow-wrap:anywhere;display:block}
+.goal-summary small{display:block;color:#697365;margin-top:5px}
+.goal-done{text-decoration:line-through;color:#697365}
+.goal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.goal-editor{display:grid;gap:12px;border-top:1px solid #e3e7e1;padding-top:16px}
+.goal-completion{display:flex;align-items:center;gap:8px}
+.chat-messages{height:360px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding:12px 0;margin:12px 0}
+.chat-message{padding:12px;border-radius:12px;background:#f3f5ef;max-width:94%;align-self:flex-start;min-width:0}
+.chat-message.own-message{align-self:flex-end;background:#e8efdf}
+.chat-message header{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chat-message time{font-size:11px;color:#697365}
+.chat-message p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
+.chat-compose{display:grid;gap:10px}
+.chat-compose textarea{resize:vertical;min-height:84px}
+@media(max-width:850px){.project-workspace{grid-template-columns:minmax(0,1fr);gap:18px}.project-status{align-items:flex-start}.chat-messages{height:300px}}
+
+.project-settings{grid-column:1/-1;display:grid;grid-template-columns:var(--team-columns);gap:var(--team-gap);align-items:stretch}
+.project-settings .panel{padding:22px}
+.project-settings .project-status{grid-column:auto;display:grid;gap:12px;align-content:start}
+.project-settings .project-status label{min-width:0;margin:0}
+.project-settings h2{font-size:20px;margin:0}
+.project-settings .team-manage p{font-size:14px;margin:12px 0}
+.project-settings .team-manage .button.wide{width:auto}
+.project-goals>.goal-editor{border-top:0;padding:16px;background:#f7f9f4;border-radius:10px;margin:16px 0}
+@media(max-width:570px){.project-settings{grid-template-columns:minmax(0,1fr);gap:18px}}
